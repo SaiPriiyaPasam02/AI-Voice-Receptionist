@@ -100,6 +100,39 @@ The Google Sheets dashboard provides insights into:
 - Appointment requests
 - Pending follow-ups
 
+## Project Screenshots
+
+### AI Voice Assistant Configuration
+
+Mia uses Soniox v6 for transcription, OpenAI GPT-4.1 Mini for conversation handling, and Vapi Clara v2 for voice output.
+
+![Vapi assistant configuration](vapi-configuration.png)
+
+### Appointment Tracker
+
+Structured call reports are stored in Google Sheets for appointment request tracking and follow-up management.
+
+![Anonymized appointment tracker](appointment-tracker.png)
+
+### Analytics Dashboard
+
+| Demo metric | Result |
+|---|---:|
+| Total calls | 4 |
+| Appointment requests | 3 |
+| Request conversion rate | 75% |
+| Follow-ups required | 3 |
+| Total call cost | $0.473 |
+| Average call duration | 97.75 seconds |
+| Potential appointment value | ₹4,500 |
+| Estimated administrative time saved | 15 minutes |
+
+![Dashboard overview](dashboard-overview.png)
+
+![Follow-up analysis](follow-up-analysis.png)
+
+These results describe four demonstration calls, not production performance. Request conversion measures appointment requests rather than completed bookings. Potential value assumes ₹1,500 per request; estimated time savings assume five minutes per request. Neither represents measured revenue or realized savings.
+
 ## Repository Structure
 
 ```text
@@ -111,6 +144,10 @@ AI-Voice-Receptionist/
 |-- examples/
 |   |-- sample-payload.json
 |
+|-- dashboard-overview.png
+|-- follow-up-analysis.png
+|-- appointment-tracker.png
+|-- vapi-configuration.png
 |-- README.md
 ```
 
