@@ -1,61 +1,185 @@
 # AI Voice Receptionist
 
 ## Project Overview
-An AI-powered voice receptionist designed for dental clinics to automate patient inquiries, capture appointment requests, reduce missed calls, and streamline follow-up management.
 
-## Features
+An AI-powered voice receptionist designed for dental clinics to automate patient inquiries, capture appointment requests, reduce missed call opportunities, and streamline follow-up management.
+
+The solution integrates Vapi AI with Google Apps Script and Google Sheets through webhooks to process structured conversation data and provide operational insights through an analytics dashboard.
+
+## Key Features
+
 - Natural AI-powered voice conversations
-- Patient inquiry handling
+- Automated patient inquiry handling
 - Appointment request collection
+- Structured conversation data extraction
 - Automated call logging
-- Structured data extraction
 - Call summaries and outcome tracking
 - Follow-up identification
-- Call analytics dashboard
+- Call duration calculation
+- Token-based webhook authentication
 - Duplicate call record prevention
+- Concurrent request handling
+- Spreadsheet formula injection protection
+- Exception handling
+- Call analytics dashboard
 
 ## Technologies Used
-- Vapi AI
-- Google Apps Script
-- JavaScript
-- Google Sheets
-- Webhooks
-- JSON
-- REST APIs
+
+| Technology | Purpose |
+|---|---|
+| Vapi AI | Voice assistant and conversation management |
+| JavaScript | Backend processing logic |
+| Google Apps Script | Webhook integration and automation |
+| Google Sheets | Data storage and reporting |
+| Webhooks | Event-driven communication |
+| JSON | Structured data exchange |
+| Mermaid | System architecture visualization |
 
 ## System Architecture
 
-Patient Call → Vapi Voice Assistant → Webhook → Google Apps Script → Google Sheets → Analytics Dashboard
+```mermaid
+flowchart TD
+    A[Patient Phone Call] --> B[Vapi AI Voice Assistant]
+    B --> C[Structured Data Extraction]
+    C --> D[End-of-Call Webhook]
+    D --> E[Google Apps Script]
+    E --> F{Token Validation}
+    F -->|Invalid| G[Reject Request]
+    F -->|Valid| H[Duplicate Call Check]
+    H -->|Duplicate| I[Skip Record]
+    H -->|New Call| J[Data Sanitization]
+    J --> K[Google Sheets]
+    K --> L[Analytics Dashboard]
+```
 
 ## How It Works
-1. The patient interacts with the AI voice receptionist.
-2. The assistant collects appointment preferences and patient inquiries.
-3. Structured information is extracted from the conversation.
-4. An end-of-call webhook sends the data to Google Apps Script.
-5. Call details are validated and recorded in Google Sheets.
-6. The dashboard displays call outcomes, appointment requests, and pending follow-ups.
 
-## Dashboard
-The analytics dashboard tracks:
-- Total calls
+1. A patient interacts with the AI voice receptionist.
+2. The assistant handles inquiries and collects appointment preferences.
+3. Vapi extracts structured information from the conversation.
+4. An end-of-call webhook sends the call report to Google Apps Script.
+5. The backend validates the webhook authentication token.
+6. The system checks the call ID to prevent duplicate records.
+7. Incoming data is sanitized before storage.
+8. Call duration is calculated using start and end timestamps.
+9. Processed call information is stored in Google Sheets.
+10. The analytics dashboard provides visibility into call outcomes and appointment requests.
+
+## Data Collection
+
+The system captures the following information:
+
+- Call ID
+- Call timestamp
+- Patient name
+- Appointment type
+- Preferred appointment date
+- Preferred appointment time
+- Appointment request confirmation
+- Follow-up requirement
+- Call outcome
+- Call summary
+- Call duration
+- Call cost
+
+## Security and Reliability
+
+- Token-based webhook authentication
+- Configuration management using Script Properties
+- Duplicate record prevention using unique call IDs
+- Concurrency control using LockService
+- Spreadsheet formula injection protection
+- Exception handling with structured JSON responses
+
+## Analytics Dashboard
+
+The Google Sheets dashboard provides insights into:
+
+- Call volume
 - Call outcomes
 - Appointment requests
 - Pending follow-ups
 
+## Repository Structure
+
+```text
+AI-Voice-Receptionist/
+|
+|-- src/
+|   |-- macros.gs
+|
+|-- examples/
+|   |-- sample-payload.json
+|
+|-- README.md
+```
+
+## Configuration and Setup
+
+1. Create a Google Spreadsheet.
+2. Create a worksheet named Appointments.
+3. Add column headers in the order listed in the Data Collection section.
+4. Open Extensions > Apps Script.
+5. Copy the source code from src/macros.gs.
+6. Run the setup function to initialize the spreadsheet ID and webhook token.
+7. Configure OUTPUT_ID in Script Properties using your Vapi structured output ID.
+8. Deploy the Apps Script as a web application with access settings that allow Vapi to send requests.
+9. Configure the Vapi end-of-call webhook with the deployment URL and authentication token.
+10. Test the integration using demonstration data.
+
+## Configuration Properties
+
+| Property | Description |
+|---|---|
+| SHEET_ID | Google Spreadsheet identifier |
+| WEBHOOK_TOKEN | Webhook authentication token |
+| OUTPUT_ID | Vapi structured output identifier |
+
+Configuration values should be stored securely and must not be committed to the public repository.
+
+## Sample Payload
+
+The examples/sample-payload.json file contains a fictional webhook payload demonstrating the expected call report structure.
+
+Replace YOUR_OUTPUT_ID with the configured structured output identifier when testing.
+
 ## Business Benefits
+
+- Helps reduce missed appointment opportunities
 - Reduces manual administrative work
-- Helps minimize missed appointment opportunities
 - Automates call documentation
-- Improves visibility into customer inquiries
+- Supports patient follow-up management
+- Improves visibility into appointment requests
+- Demonstrates AI-driven business workflow automation
+
+## Future Enhancements
+
+- Real-time appointment availability checking
+- Calendar integration
+- Automated appointment reminders
+- CRM integration
+- Enhanced analytics and reporting
+- Multilingual voice support
+- Automated integration testing
 
 ## Project Status
+
 Functional prototype developed for demonstration purposes.
 
-## Privacy
-This project uses demonstration data. Appointment requests do not represent confirmed clinical bookings.
+The original integration was used for a demonstration. The sanitized public source code requires configuration and independent testing before deployment.
+
+## Privacy and Disclaimer
+
+This project uses fictional demonstration data.
+
+Appointment requests do not represent confirmed clinical bookings. The prototype is not intended for production healthcare use without additional security, privacy, compliance, and reliability assessments.
 
 ## Author
-Sai Priiya Pasam
 
-Master of Science in Advanced Data Analytics
+**Sai Priiya Pasam**
+
+Master of Science in Advanced Data Analytics  
 University of North Texas
+
+Interests: Software Engineering, Backend Development,
+Generative AI, Data Engineering, and Business Automation.
