@@ -1,0 +1,27 @@
+{
+  "message": {
+    "type": "end-of-call-report",
+    "call": {
+      "id": "demo-call-001",
+      "startedAt": "2026-12-05T10:00:00Z",
+      "endedAt": "2026-12-05T10:02:30Z"
+    },
+    "artifact": {
+      "structuredOutputs": {
+        "YOUR_OUTPUT_ID": {
+          "result": {
+            "patient_name": "Demo Patient",
+            "appointment_type": "Routine Dental Checkup",
+            "preferred_date": "2026-12-15",
+            "preferred_time": "11:30 AM",
+            "appointment_request_confirmed": true,
+            "follow_up_required": true,
+            "call_outcome": "appointment_requested",
+            "call_summary": "The patient requested a routine dental checkup. Appointment preferences were collected for clinic staff to review."
+          }
+        }
+      }
+    },
+    "cost": 0.15
+  }
+}
