@@ -6,6 +6,10 @@ An AI-powered voice receptionist designed for dental clinics to automate patient
 
 The solution integrates Vapi AI with Google Apps Script and Google Sheets through webhooks to process structured conversation data and provide operational insights through an analytics dashboard.
 
+## Project Demonstration
+
+[Watch the full project walkthrough on Loom (approximately 15 minutes)](https://www.loom.com/share/e047ea9b8f51454cb8afae1293d1d317)
+
 ## Key Features
 
 - Natural AI-powered voice conversations
